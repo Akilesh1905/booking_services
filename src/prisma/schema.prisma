@@ -1,10 +1,25 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "mysql"
-  url=env("DATABASE_URL")
+}
+// 
+model Booking{
+   id         Int @unique @default(autoincrement())
+   userId    Int
+   hotelId   Int
+   createdAt DateTime @default(now())
+   updatedAt DateTime @updatedAt
+   bookingAmount Int
+   status bookingStatus
+   totalGuests Int
+}
+
+enum bookingStatus{
+  PENDING
+  CONFIRMED
+  CANCELLED
 }
